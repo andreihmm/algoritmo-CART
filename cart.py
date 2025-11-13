@@ -128,20 +128,20 @@ def construir_arvore(dados, profundidade=0, max_profundidade=None):
     no.esquerda = construir_arvore(dados_esq, profundidade + 1, max_profundidade)
     no.direita = construir_arvore(dados_dir, profundidade + 1, max_profundidade)
 
-    return No
+    return no
 
 #=============================================================
 # Funcao para imprimir a arvore (visualizacao didatica)
 
 def imprimir_arvore(no, indent=""):
     if no.classe is not None:
-        print(f"{indent}---> Prediz: Classe {no.classe}")
+        print(f"{indent}--> Prediz: Classe {no.classe}")
         return
 
     print(f"{indent}[X_{no.atributo + 1} <= {no.corte}]")
     print(f"{indent}|- Sim ", end="")
     imprimir_arvore(no.esquerda, indent + "| ")
-    print(f"{indent}|_ Nao ", end="")
+    print(f"{indent}|- Nao ", end="")
     imprimir_arvore(no.direita, indent + "  ")
 
 #=============================================================
@@ -161,11 +161,33 @@ y = np.array(['A', 'A', 'A', 'B', 'B', 'B', 'B', 'A'])
 
 dados = (X, y)
 
+X2 = np.array([
+    [2, 1, 3], #1
+    [3, 1, 2], #2
+    [1, 4, 4], #3
+    [4, 1, 5], #4
+    [5, 3, 3], #5
+    [6, 3, 3], #6
+    [7, 2, 1], #7
+    [8, 4, 2], #8
+    [2, 3, 2], #1
+    [3, 3, 5], #2
+    [4, 2, 4], #3
+    [5, 3, 3], #4
+    [6, 3, 5], #5
+    [7, 4, 4], #6
+    [8, 4, 3], #7
+    [9, 2, 5], #8
+])
+y2 = np.array(['A', 'A', 'B', 'A', 'B', 'B', 'A', 'B', 'A', 'B', 'A', 'A', 'B', 'B', 'A', 'B'])
+
+dados2 = (X2, y2)
+
 #=============================================================
 # Construir e exibir a arvore
 #=============================================================
 
 print("Construindo arvore de decisao (CART com Gini)...\n")
-arvore = construir_arvore(dados, max_profundidade=None)
+arvore = construir_arvore(dados2, max_profundidade=5)
 print("Arvore de decisao construida:")
 imprimir_arvore(arvore)
